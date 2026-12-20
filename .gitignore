@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.env
+node_modules/
+
+# Outputs and medical data: never commit scans or results
+sample_out/
+demo_out/
+out/
+mri2spine_jobs/
+*.nii
+*.nii.gz
+*.dcm
+*.DCM
+*.zip
+*.mha
+*.nrrd
+spine_data.json
+report.json
+run_log.json
+viewer.html
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
