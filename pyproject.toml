@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mri-spine-pipeline"
+version = "0.1.0"
+description = "Deterministic spine MRI to interactive 3D: TotalSegmentator MRI segmentation, meshes, curve analysis, textbook comparison, QC and an offline WebGL viewer"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "exurocommits" }]
+requires-python = ">=3.10"
+keywords = ["mri", "spine", "3d", "segmentation", "totalsegmentator", "dicom", "nifti", "medical-imaging", "webgl"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-image>=0.21",
+  "nibabel>=5.0",
+  "pydicom>=2.4",
+]
+
+[project.optional-dependencies]
+seg = ["TotalSegmentator>=2.4", "torch>=2.0"]
+decimate = ["fast-simplification>=0.1.7"]
+test = ["pytest>=7"]
+render = ["playwright>=1.40"]
+
+[project.urls]
+Homepage = "https://github.com/exurocommits/mri-spine-pipeline"
+Repository = "https://github.com/exurocommits/mri-spine-pipeline"
+Issues = "https://github.com/exurocommits/mri-spine-pipeline/issues"
+
+[project.scripts]
+mri2spine = "mri_spine_pipeline.cli:main"
+
+[tool.setuptools]
+packages = ["mri_spine_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
